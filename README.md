@@ -132,3 +132,8 @@ The project pins Lean 4.36.0 and Mathlib v4.36.0. [Hambleton.lean](lean/Hambleto
 | `first_excluded_endpoint` | $\alpha(27,5)=0$. |
 
 The axiom audit reports only Lean’s standard axioms. The exact residue and gcd formulas are proved in the text above.
+
+## License
+
+The original proof text and Lean code are released under the [CC0 1.0 Universal public domain dedication](LICENSE).
+Mathlib and the other dependencies carry their own licenses.
