@@ -6,6 +6,9 @@ This walkthrough connects three things: **where the theorem applies**, **what th
 
 The subject is Conjecture 2.1 in Samuel A. Hambleton’s 2011 preprint, *A binomial identity on the least prime factor of an integer* [1]. The argument proves a stronger local nondivisibility statement. The [Lean proof](lean/Hambleton.lean) checks the conjecture, the local theorem, and the exact valuation result.
 
+[Section 9](#9-when-the-residue-is-zero-beyond-hambletons-range) characterises when the residue is zero.
+The [companion Lean proof](lean/HambletonBeyond.lean) verifies the interval rule and the full-range prime-power test.
+
 ## Using this document
 
 The four figures are stored in [`assets/`](assets/). The [editable SVGs](assets/vector/), [exact numerical data](assets/figure_data.json), and [figure generator](assets/generate_figures.py) are available alongside them. The two Mermaid diagrams appear inline on GitHub, and the surrounding text explains their logic.
@@ -184,6 +187,7 @@ For $n=91$ and $p=7$:
 The guaranteed interval is $7\le r\le10$. All four remainders are nonzero.
 
 At $r=11$, the remainder becomes zero. At $r=13$, it is nonzero again. Therefore, **leaving the guaranteed interval does not mean that all later remainders vanish**.
+These changes are predicted by the [interval rule in Section 9](#below-twice-the-least-prime-divisor).
 
 For $n=27$:
 
@@ -432,6 +436,95 @@ $$
 and they also imply $n\ge2r+1$. The local theorem therefore proves the conjectured nonzero remainder.
 
 The computations and plots illustrate the algebraic argument. The [Lean proof](lean/Hambleton.lean) verifies the local theorem and Hambleton’s original statement. The cost of evaluating large binomial residues is a separate question.
+
+## 9. When the residue is zero beyond Hambleton’s range
+
+Keep $n>1$ odd and $0\le r\le (n-1)/2$. We use the same lower and upper odd products, $V$ and $U$.
+
+### Below twice the least prime divisor
+
+Let $p$ be the least prime divisor of $n$. If $r \lt 2p$, put into $P$ every prime divisor $q$ of $n$ that satisfies
+
+~~~math
+\frac{2r-1}{3} \lt q\le r.
+~~~
+
+Then
+
+~~~math
+\boxed{\gcd(n,\beta(n,r))=\frac{n}{\displaystyle\prod_{q\in P}q}}.
+~~~
+
+In particular, $\alpha(n,r)=0$ exactly when $P$ is empty.
+
+To see why, take a prime divisor $q$ of $n$ and put $e=v_q(n)$.
+The difference $V(0)-V(n)$ is divisible by $n$, since each shifted factor agrees with its unshifted
+value modulo $n$. If $q \gt r$, then $r!$ contains no copy of $q$, so $\beta(n,r)$ keeps all $e$ copies.
+
+If $q\le r$, we have $q\le r \lt 2p\le 2q$. The lower product has exactly one constant divisible by $q$,
+namely $q$ itself. The calculation in Section 6 therefore gives $v_q(V(0)-V(n))=e$.
+The factorial removes exactly one copy of $q$. Among the odd constants in $U$, the only possible
+multiple of $q$ is $3q$, since they are greater than $q$ and less than $4q$.
+The factor $3q-n$ supplies at least one copy of $q$ precisely when $3q\le 2r-1$.
+Otherwise $\beta(n,r)$ has just $e-1$ copies, so the gcd loses one copy of $q$.
+
+For $n=91$, the prime $7$ leaves the interval at $r=11$, and the prime $13$ enters at $r=13$.
+That explains the zero residues at $r=11$ and $12$ and the return to a nonzero residue at $r=13$ in Figure 2.
+
+### A test for every index
+
+For a prime divisor $q$ of $n$, let
+
+~~~math
+e=v_q(n),\qquad f=v_q(r!),\qquad u=v_q(U(n)),\qquad h=e+f-u.
+~~~
+
+The product identity says that $q^e$ divides $\beta(n,r)$ exactly when
+
+~~~math
+V(0)\equiv V(n)\pmod{q^{\max(0,h)}}.
+~~~
+
+Indeed, $r!\,\beta(n,r)$ needs $e+f$ copies of $q$, and $U(n)$ already supplies $u$ of them.
+When $h\le0$, the congruence is modulo $1$ and always holds.
+**The residue is zero exactly when the congruence holds for every prime divisor of $n$.**
+It takes the prime factorisation of $n$ as input.
+
+### Checking the congruence
+
+Let $a=v_q(V(0))$ and $b=v_q(V(n))$. The counts can be calculated from
+Legendre’s formula $F_q(k)=v_q(k!)=\sum_{j\ge1}\lfloor k/q^j\rfloor$.
+
+| Count | Formula |
+|---|---|
+| $f$ in $r!$ | $F_q(r)$ |
+| $u$ in $U(n)$ | $F_q(m-t)-F_q(m-r)$ |
+| $a$ in $V(0)$ | $F_q(2t)-F_q(t)$ |
+| $b$ in $V(n)$ | $F_q(m)-F_q(m-t)$ |
+
+The formulas for the shifted products follow from $2i+1-n=-2(m-i)$.
+For $V(0)$, the even factors removed from $(2t)!$ contribute $t!$ times a power of $2$.
+Here $q$ is odd, so powers of $2$ contribute nothing to any count.
+
+1. If $h\le\min(a,b)$, both products are divisible by the required power, so the congruence holds.
+2. If $h \gt \min(a,b)$ and $a\ne b$, their difference has valuation $\min(a,b)$, so the congruence fails.
+3. If $a=b \lt h$, divide both products by $q^a$ and compare the resulting units modulo $q^d$, where $d=h-a$.
+
+In the third case only odd constants $j$ in $V$ divisible by $q^{e-d+1}$ need to be considered.
+For each of those constants, strip all factors of $q$ from both $j$ and $j-n$ and compare the
+products of the stripped factors modulo $q^d$.
+
+Here is why the other factors can be cancelled. For an omitted constant $j$, put $k=v_q(j)\le e-d$.
+Both $j$ and $j-n$ have valuation $k$. After dividing by $q^k$, they are equal modulo $q^d$ because
+$q^d$ divides $n/q^k$. They are also invertible modulo $q^d$, so their contribution cancels.
+The exponent satisfies $d\le e$ since $U(n)V(0)/r!$ is an integer, which gives $u+a\ge f$.
+If no constants are selected, both products are empty and equal to $1$.
+
+**Two examples at $r=6$** show why the full test is useful. For $n=39$ and $q=3$, the counts are
+$h=2$, $a=1$, and $b=2$. The second case applies, so the residue is nonzero. Its value is $13$.
+For $n=27$ and $q=3$, the counts are $h=3$ and $a=b=1$. We compare units modulo $3^2$.
+The lower product has constants $1,3,5$, and none is divisible by $3^{e-d+1}=9$, so the comparison
+passes. Since $3$ is the only prime divisor of $27$, the residue is zero.
 
 ---
 
