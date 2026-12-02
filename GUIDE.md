@@ -28,7 +28,7 @@ The central distinction is between **a factor** and **an index**.
 The remainder satisfies
 
 $$
-0\le\alpha(n,r)<n.
+0 \le \alpha(n,r) \lt n.
 $$
 
 Its interpretation is simple:
@@ -39,7 +39,7 @@ $$
 n\mid\beta(n,r).
 $$
 
-Therefore, the claim $\alpha(n,r)>0$ means **the expression is not divisible by $n$**. It does not mean the signed integer $\beta(n,r)$ is positive.
+Therefore, the claim $\alpha(n,r) \gt 0$ means **the expression is not divisible by $n$**. It does not mean the signed integer $\beta(n,r)$ is positive.
 
 The examples use known factorizations to reveal the structure of the proof. We will mainly use
 
@@ -60,36 +60,36 @@ $$
 Define
 
 $$
-x=\frac rp,
+x=\frac{r}{p},
 \qquad
-y=\frac{\sqrt n}{p}.
+y=\frac{\sqrt{n}}{p}.
 $$
 
 The horizontal coordinate measures how far the index $r$ has moved relative to the prime $p$.
 
-The vertical coordinate measures how large $\sqrt n$ is relative to $p$. For a semiprime $n=pq$,
+The vertical coordinate measures how large $\sqrt{n}$ is relative to $p$. For a semiprime $n=pq$,
 
 $$
 y^2=\frac qp.
 $$
 
-Thus, in the semiprime case, a larger vertical coordinate means the two primes are farther apart in size. This prime-ratio interpretation does not apply to $27=3^3$, although the coordinate $\sqrt n/p$ is still well defined.
+Thus, in the semiprime case, a larger vertical coordinate means the two primes are farther apart in size. This prime-ratio interpretation does not apply to $27=3^3$, although the coordinate $\sqrt{n}/p$ is still well defined.
 
 ### The original conjecture is a triangle
 
 Hambleton’s conditions are
 
-$$
-2\sqrt n<3p,
+~~~math
+2\sqrt{n} \lt 3p,
 \qquad
-p<r<\sqrt n.
-$$
+p \lt r \lt \sqrt{n}.
+~~~
 
 In the new coordinates they become
 
-$$
-\boxed{1<x<y<\frac32.}
-$$
+~~~math
+\boxed{1 \lt x \lt y \lt \frac{3}{2}}.
+~~~
 
 This is the open triangular region in Figure 1 [1].
 
@@ -98,7 +98,7 @@ This is the open triangular region in Figure 1 [1].
 The local theorem gives nonvanishing when
 
 $$
-p\le r<\frac{3p+1}{2},
+p \le r \lt \frac{3p+1}{2},
 \qquad
 n\ge2r+1.
 $$
@@ -107,7 +107,7 @@ In the same coordinates this is
 
 $$
 \boxed{
-1\le x<\frac{3p+1}{2p},
+1 \le x \lt \frac{3p+1}{2p},
 \qquad
 y\ge\frac{\sqrt{2px+1}}p.
 }
@@ -124,13 +124,13 @@ For $n=91$ and $p=7$, the square root is approximately $9.539$:
 | Index | Original conjecture? | Stronger local theorem? | What this illustrates |
 |---:|---|---|---|
 | $r=9$ | Yes | Yes | An example covered by both statements. |
-| $r=10$ | No: $10>\sqrt{91}$ | Yes | The local theorem proves more than the original conjecture asks. |
+| $r=10$ | No: $10 \gt \sqrt{91}$ | Yes | The local theorem proves more than the original conjecture asks. |
 | $r=11$ | No | No | The first excluded integer at the upper boundary. |
 
 For $n=27$ and $p=3$, the original balance condition fails because
 
 $$
-2\sqrt{27}>9.
+2\sqrt{27} \gt 9.
 $$
 
 Nevertheless, $r=4$ is covered by the stronger local theorem. The next index, $r=5$, is excluded.
@@ -195,7 +195,7 @@ $$
 
 This gives a compact before-and-after example of the upper boundary. It is not a counterexample to Hambleton’s conjecture, because $n=27$ does not satisfy that conjecture’s balance condition.
 
-The plotted values at still larger indices are exact computations. The boundary diagram below assumes $p\le r<2p$; plotted values beyond that range are not claims of the local theorem.
+The plotted values at still larger indices are exact computations. The boundary diagram below assumes $p \le r \lt 2p$; plotted values beyond that range are not claims of the local theorem.
 
 ## 4. The products: where the missing prime factor goes
 
@@ -264,7 +264,7 @@ Within the local theorem’s range, three facts hold:
 
 1. $V(0)-V(n)$ contains exactly $e$ copies of $p$.
 2. $U(n)$ contains no copies of $p$.
-3. $r!$ contains exactly one copy of $p$, because $p\le r<2p$.
+3. $r!$ contains exactly one copy of $p$, because $p \le r \lt 2p$.
 
 Taking prime-factor counts in the product identity gives
 
@@ -312,7 +312,7 @@ A deficit of a prime factor is enough to establish nondivisibility. Removing tha
 
 ### The boundary logic
 
-In this diagram, assume $n$ is odd, $p$ is an odd prime divisor, $n\ge2r+1$, and $p\le r<2p$.
+In this diagram, assume $n$ is odd, $p$ is an odd prime divisor, $n\ge2r+1$, and $p \le r \lt 2p$.
 
 ~~~mermaid
 flowchart TD
@@ -419,14 +419,14 @@ The figures illustrate the following local statement:
 
 > For odd $n$, an odd prime divisor $p$, and an integer index satisfying
 > $$
-> n\ge2r+1,\qquad p\le r<\frac{3p+1}{2},
+> n\ge2r+1,\qquad p \le r \lt \frac{3p+1}{2},
 > $$
 > the binomial expression is not divisible by $n$. More precisely, it contains one fewer copy of $p$ than $n$ does.
 
 Hambleton’s conjectured region lies inside this range. Its inequalities give
 
 $$
-p<r<\sqrt n<\frac32p,
+p \lt r \lt \sqrt{n} \lt \frac{3}{2}p,
 $$
 
 and they also imply $n\ge2r+1$. The local theorem therefore proves the conjectured nonzero remainder.
