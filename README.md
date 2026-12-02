@@ -5,6 +5,8 @@ The proof shows why its residue stays nonzero in the range Hambleton conjectured
 In that range, the difference has **exactly one fewer factor of $p$ than $n$**, where $p$ is the least prime divisor.
 The [Lean proof](lean/Hambleton.lean) checks the original conjecture and the stronger valuation result.
 
+The [visual walkthrough](GUIDE.md) shows where the theorem applies, how the residues change, and where the prime factor enters the proof.
+
 ## What Hambleton asked
 
 For odd $n>1$ and $0\le r\le (n-1)/2$, put $m=(n-1)/2$, $s=\lfloor r/2\rfloor$, and $t=r-s=\lceil r/2\rceil$. Define
